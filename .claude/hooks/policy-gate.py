@@ -44,7 +44,9 @@ _DESTRUCTIVE: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r">\s*/dev/sd[a-z]"), "raw write to a block device"),
     (re.compile(r"\bchmod\s+-R\s+777\b"), "world-writable recursive chmod"),
     (re.compile(r":\(\)\s*\{.*\};\s*:"), "fork bomb"),
-    (re.compile(r"\bsudo\b"), "privilege escalation with sudo"),
+    # Same command-position rule as mkfs/dd, so the word in a commit message,
+    # doc, or grep pattern does not trigger a false positive.
+    (re.compile(r"(?:^|[;&|(`\n]|\$\()\s*sudo(?=\s|$)"), "privilege escalation with sudo"),
     (re.compile(r"\bcurl\b.*\|\s*(sh|bash)\b"), "pipe-from-internet straight into a shell"),
 ]
 
