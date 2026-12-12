@@ -1,4 +1,4 @@
-# Tutorial: your first fifteen minutes with SC-500 Cert Buddy
+# Tutorial: your first fifteen minutes with SC-100 Cert Buddy
 
 This walkthrough takes you from a fresh clone to a graded practice question, a guardrail you can watch fire, and the custom MCP server's primitives. No API key is required for any step except the optional last one.
 
@@ -13,8 +13,8 @@ You need:
 ## Step 1: clone and open
 
 ```bash
-git clone https://github.com/lpmulligan/sc500-cert-buddy.git
-cd sc500-cert-buddy
+git clone https://github.com/lpmulligan/sc100-cert-buddy.git
+cd sc100-cert-buddy
 claude
 ```
 
@@ -49,7 +49,7 @@ Restart Claude Code so it relaunches the server. Skip this step if you only want
 ## Step 4: take a graded question
 
 ```text
-/quiz count=1 domain=storage-network difficulty=medium
+/quiz count=1 domain=secops-identity difficulty=medium
 ```
 
 Watch the tool calls. Before it writes anything, the buddy calls `microsoft_docs_search` on the Microsoft Learn server to ground the objective. Then it shows you a scenario, a question, and four choices, and it **stops**. It will not show the answer until you commit.
@@ -86,13 +86,17 @@ The hook denies it with a reason before it executes. That is the difference betw
 ## Step 7: the other commands
 
 ```text
-/lab 1.3.1
-/plan identity=strong storage-network=weak compute=moderate posture=unknown
-/explain PIM eligible versus active assignments
+/case-study questions=3
+/lab 1.1.3
+/grade 1-1-3-ransomware-resiliency-design
+/plan best-practices=strong secops-identity=weak infrastructure=moderate apps-data=unknown
+/explain the enterprise access model
 ```
 
-- `/lab` builds a short security lab and opens with a **license and cost gate**, so you know before you start whether the objective needs a premium license, a Defender plan trial, or resources that bill by the hour. It always ends with cleanup.
-- `/plan` builds a study plan ordered weakest to strongest, with Microsoft Learn module links and the lab status for each sub-area.
+- `/case-study` shows a fictional company brief once, then asks several two-phase questions about it, the way the real exam does.
+- `/lab` builds a **design exercise**: a requirements brief and a worksheet of decisions you record in `submission.json`. Some objectives add an optional hands-on **Validate the design** section, which opens with a **license and cost gate** and ends with cleanup.
+- `/grade` scores a submission against the answer key. The ransomware seed exercise ships with a sample submission that scores 70 of 100. Open its model reasoning to see which two decisions it missed.
+- `/plan` builds a study plan ordered weakest to strongest, with the official SC-100 learning path modules, case studies, and design exercises for each sub-area.
 - `/explain` gives a first-principles explanation grounded in Microsoft Learn.
 
 ## Step 8: the custom MCP server primitives
@@ -107,7 +111,7 @@ Try:
 
 ```text
 Read certbuddy://domains and tell me which domain is weighted heaviest.
-Get the next posture-domain question from cert-buddy, I will answer, then score it.
+Get the next infrastructure-domain question from cert-buddy, I will answer, then score it.
 ```
 
 ## Step 9 (optional): live item authoring with the Anthropic SDK
@@ -143,5 +147,5 @@ Without the key, every other primitive still works; `generate_item` simply retur
 
 - Read [`mcp-server/README.md`](mcp-server/README.md) for the full primitive map of the local server.
 - Read [`CLAUDE.md`](CLAUDE.md) to see the memory and the grounding contract.
-- Read [`.claude/skills/_references/sc500-lab-requirements.md`](.claude/skills/_references/sc500-lab-requirements.md) to see which labs need which licenses.
+- Read [`.claude/skills/_references/sc100-lab-requirements.md`](.claude/skills/_references/sc100-lab-requirements.md) to see which objectives have a validate section and which licenses it needs.
 - Read the [`README`](README.md) for the full Copilot-to-Claude-Code primitive mapping and credits.

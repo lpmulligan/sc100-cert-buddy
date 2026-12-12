@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SessionStart hook -- prime every SC-500 study session.
+"""SessionStart hook -- prime every SC-100 study session.
 
 Claude Code fires SessionStart when a session begins. This hook returns a short
 additionalContext block so the model starts every session knowing the ground
@@ -11,11 +11,12 @@ import json
 import sys
 
 CONTEXT = (
-    "SC-500 Cert Buddy is loaded. Commands: /quiz, /lab, /plan, /explain, /grade. "
-    "Ground every answer in Microsoft Learn through the mslearn MCP server, use "
-    "current Microsoft product names, follow the Microsoft Worldwide Learning "
-    "(WWL) exam-writing rules for any practice item, and open every lab with "
-    "its license and cost gate."
+    "SC-100 Cert Buddy is loaded (Microsoft Cybersecurity Architect). Commands: "
+    "/quiz, /case-study, /lab, /plan, /explain, /grade. Ground every answer in "
+    "Microsoft Learn through the mslearn MCP server, use current Microsoft "
+    "product names, follow the Microsoft Worldwide Learning (WWL) exam-writing "
+    "rules for any practice item, keep items at expert architect level, and "
+    "open every hands-on validation section with its license and cost gate."
 )
 
 

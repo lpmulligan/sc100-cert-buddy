@@ -1,0 +1,9 @@
+{
+  "first_priority": "recovery plan",
+  "second_priority": "protect privileged access",
+  "backup_tamper_protection": "MUA",
+  "resource_guard_location": "same subscription",
+  "strongest_backup_protection": "immutable storage",
+  "offsite_copies": "1",
+  "mttr_verification_days": "90"
+}

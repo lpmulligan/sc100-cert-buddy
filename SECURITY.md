@@ -3,7 +3,7 @@
 ## Scope
 
 This repository contains Claude Code agent definitions, Agent Skills, slash
-commands, hook scripts, and an MCP server configuration for SC-500
+commands, hook scripts, and an MCP server configuration for SC-100
 certification study. It does not contain application code, backend services, or
 deployable software.
 
@@ -17,7 +17,7 @@ that requires no API key. The `cert-buddy` server is a local stdio process. No s
 If you discover a security issue in this repository, please report it by email:
 
 - **To:** <lmulligan@lpmnet.com>
-- **Subject line:** Security: sc500-cert-buddy
+- **Subject line:** Security: sc100-cert-buddy
 - **Include:** A clear description of the issue, the affected file or files, and
   steps to reproduce the problem if applicable.
 
@@ -36,7 +36,7 @@ You can expect an initial response within 48 hours.
 - **Hook scripts that fail unsafely**, for example a `PreToolUse` gate that can
   be trivially bypassed when it is supposed to block an action.
 - **References to real exam content** that compromise the integrity of the
-  Microsoft SC-500 certification exam. This repository must contain only
+  Microsoft SC-100 certification exam. This repository must contain only
   original practice material.
 
 ## What is NOT a security issue

@@ -1,0 +1,20 @@
+{
+  "name": "sc100-cert-buddy",
+  "version": "1.0.0",
+  "description": "SC-100 (Microsoft Cybersecurity Architect Expert) study buddy for Claude Code: grounded practice questions, exam-style case studies, gradable design exercises with optional license-gated validation, and study plans, with a FastMCP server (tools, resources, prompts), Microsoft Learn MCP grounding, and deterministic hook guardrails. Adapted from SC-500 Cert Buddy, based on AI-901 Cert Buddy by Tim Warner.",
+  "author": "Lawrence Mulligan <lmulligan@lpmnet.com>",
+  "homepage": "https://github.com/lpmulligan/sc100-cert-buddy",
+  "license": "MIT",
+  "keywords": [
+    "sc-100",
+    "cybersecurity-architect",
+    "zero-trust",
+    "azure",
+    "security",
+    "certification",
+    "microsoft-learn",
+    "mcp",
+    "study-buddy",
+    "claude-code"
+  ]
+}

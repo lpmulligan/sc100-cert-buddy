@@ -1,4 +1,4 @@
-# WWL exam-item style rules (SC-500 working subset)
+# WWL exam-item style rules (SC-100 working subset)
 
 The **Microsoft Worldwide Learning Exam Writing Style Guide (WWL)** is authoritative for every exam item. The **Microsoft Writing Style Guide (MWSG)** governs prose where WWL is silent. When the two conflict inside an item, **WWL wins**. The two MWSG conventions WWL overrides: no contractions in items, and key names in ALL CAPS (TAB, ENTER, CTRL+ALT+DELETE).
 
@@ -6,7 +6,7 @@ The **Microsoft Worldwide Learning Exam Writing Style Guide (WWL)** is authorita
 
 - Start with **What** (stand-alone interrogative pronoun) or **Which** (followed by a noun).
 - Use **should** as the auxiliary. Do **NOT** use *can, must, might, do, would,* or *may* in the question sentence.
-- Approved stems: *What should you do?* / *What should you recommend?* / *Which Azure service should you use?* / *Which two actions should you perform?* / *What are two possible ways to achieve this goal?*
+- Approved stems: *What should you do?* / *What should you recommend?* / *What should you include in the recommendation?* / *Which solution should you recommend?* / *Which Azure service should you use?* / *Which two actions should you perform?* / *What are two possible ways to achieve this goal?*
 - For Choose-N items, use a plural noun and embed the count in the stem (*Which two actions should you perform?*), never *Choose two* in parentheses.
 - Avoid negatives. If unavoidable, **CAP** and **bold** the negative word (for example, **NOT**).
 - Goal statements use *You need to ...* or *You need to ensure that ...*

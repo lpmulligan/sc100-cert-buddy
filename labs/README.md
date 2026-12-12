@@ -1,61 +1,78 @@
-# Labs and grading
+# Design exercises and grading
 
-Each lab the buddy generates is saved here as its own folder, `labs/<slug>/`, so it can be auto-graded against a canonical answer key.
+SC-100 is a design-level exam, so `/lab` produces **design exercises** instead of click-through labs. Each exercise is saved here as its own folder, `labs/<slug>/`, so it can be auto-graded against a canonical answer key. Selected objectives add an optional **Validate the design** section, a short hands-on proof behind a license and cost gate.
 
-## Files in a lab folder
+## Files in an exercise folder
 
 | File | Who writes it | Purpose |
 | --- | --- | --- |
-| `lab.md` | the buddy (`/lab`) | The learner-facing hands-on lab: objective, steps, validation gates, cleanup |
-| `answer-key.json` | the buddy (`/lab`) | The canonical key a grader compares against |
-| `submission.json` | the learner | What the learner actually observed, keyed by check `id` |
+| `lab.md` | the buddy (`/lab`) | The learner-facing exercise: requirements brief, design worksheet, optional validate section, model reasoning, references |
+| `answer-key.json` | the buddy (`/lab`) | The canonical key that the grader compares against |
+| `submission.json` | the learner | The learner's answers, keyed by check `id` |
+
+## Seed exercises
+
+| Folder | Objective | Type | Validation tier |
+| --- | --- | --- | --- |
+| [`1-1-3-ransomware-resiliency-design`](1-1-3-ransomware-resiliency-design/lab.md) | 1.1.3 Ransomware mitigation, BCDR, and privileged access | `DESIGN` | -- |
+| [`2-2-6-conditional-access-zero-trust-design`](2-2-6-conditional-access-zero-trust-design/lab.md) | 2.2.6 Validate Conditional Access alignment with Zero Trust | `DESIGN+VALIDATE` | `ENTRA-P1` |
+
+The ransomware exercise includes a sample `submission.json`, so you can try `/grade 1-1-3-ransomware-resiliency-design` right away. It scores 70 of 100.
 
 ## answer-key.json schema
 
 ```json
 {
-  "lab_id": "3-2-3-jit-vm-access",
-  "objective": "3.2.3 Enable and enforce use of just-in-time (JIT) VM access",
-  "domain": "compute",
+  "lab_id": "2-2-6-conditional-access-zero-trust-design",
+  "objective": "2.2.6 Validate the alignment of Conditional Access policies with a Zero Trust strategy",
+  "domain": "secops-identity",
+  "exercise_type": "DESIGN+VALIDATE",
   "total_points": 100,
   "checks": [
-    { "id": "plan2_enabled",     "description": "Defender for Servers Plan 2 is on for Sub1",          "expected": "yes",          "points": 20, "requires_license": true },
-    { "id": "jit_policy_ports",  "description": "The JIT policy on VM1 covers this port",              "expected": "3389",         "points": 30, "requires_license": true },
-    { "id": "nsg_default_rule",  "description": "Action of the NSG rule JIT manages when no request is active", "expected": "Deny", "points": 30 },
-    { "id": "cleanup_done",      "description": "RG1 was deleted and the plan was turned off",          "expected": "yes",          "points": 20 }
+    { "id": "policy_exclusion", "description": "Accounts every policy excludes (Requirement 3)", "expected": "emergency access accounts", "accept": ["break-glass accounts", "break-glass"], "points": 14 },
+    { "id": "rollout_state",    "description": "Initial state of every new policy (Requirement 4)", "expected": "report-only", "accept": ["report only"], "points": 14 },
+    { "id": "policy1_state",    "description": "State shown for Policy1 in the policy list", "expected": "report-only", "points": 7, "hands_on": true, "requires_license": true },
+    { "id": "cleanup_done",     "description": "Policy1 deleted from the lab tenant", "expected": "yes", "points": 3, "hands_on": true, "requires_license": true }
   ]
 }
 ```
 
-Each check has an `id` (stable key), a `description`, an `expected` value, and `points`. The sum of `points` should equal `total_points`. Set `"requires_license": true` on any check that the lab's no-license path cannot complete.
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | Stable key that the submission uses |
+| `description` | yes | What the check measures, tied to a requirement number |
+| `expected` | yes | The canonical short answer |
+| `accept` | no | Extra values that also pass, such as abbreviations and alternative spellings |
+| `points` | yes | Points for the check. The sum should equal `total_points` |
+| `hands_on` | no | `true` for checks in the **Validate the design** section |
+| `requires_license` | no | `true` for checks that the no-license path cannot complete |
+
+Design checks usually carry 70 to 100 percent of the points.
 
 ## submission.json shape
 
-A flat object mapping each check `id` to the value the learner observed:
+A flat object that maps each check `id` to the learner's answer:
 
 ```json
 {
-  "plan2_enabled": "yes",
-  "jit_policy_ports": "3389",
-  "nsg_default_rule": "Deny",
-  "cleanup_done": "no"
-}
-```
-
-## The no-license path
-
-Labs for objectives that need a premium license or paid plan include a read-only no-license path. A learner who follows it adds one key to the submission:
-
-```json
-{
-  "_path": "no-license",
-  "nsg_default_rule": "Deny",
+  "policy_exclusion": "break-glass accounts",
+  "rollout_state": "report-only",
+  "policy1_state": "Report-only",
   "cleanup_done": "yes"
 }
 ```
 
-The grader then leaves every check marked `requires_license` out of the score, including out of `total_points`, and lists the skipped checks in `skipped_requires_license`.
+## Partial paths
+
+Add one `_path` key to the submission when you skip part of the exercise:
+
+| `_path` | Use it when | Checks left out of the score |
+| --- | --- | --- |
+| `"design-only"` | You completed the design worksheet but skipped **Validate the design** | Every check marked `hands_on` |
+| `"no-license"` | You followed the no-license path of the validate section | Every check marked `requires_license` |
+
+Skipped checks are removed from `total_points` too, so a perfect design-only submission scores 100 percent. The grader lists them in `skipped_hands_on` or `skipped_requires_license`.
 
 ## Grading
 
-Run `/grade <slug>`. The command reads `answer-key.json` and `submission.json` and calls the **cert-buddy** MCP tool `grade_lab`, which compares each submitted value against the expected value (case-insensitive, trimmed), sums the points for passing checks, and returns the score, the percentage, and a per-check pass or fail list. Comparison is intentionally simple and transparent so the grading is easy to audit and extend.
+Run `/grade <slug>`. The command reads `answer-key.json` and `submission.json` and calls the **cert-buddy** MCP tool `grade_lab`. A submitted value passes when it matches `expected` or any value in `accept`, compared case-insensitively and trimmed. The tool returns the earned points, the percentage, and a per-check pass or fail list. Comparison is intentionally simple and transparent, so the grading is easy to audit and extend.

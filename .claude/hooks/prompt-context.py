@@ -14,7 +14,8 @@ REMINDER = (
     "Reminder: ground claims in Microsoft Learn first (mslearn). "
     "For practice items, follow WWL (begin with What or Which, use should, no "
     "contractions, randomize the answer letter and the fictional company) and "
-    "use only current Microsoft product names."
+    "use only current Microsoft product names. SC-100 items test architect "
+    "judgment: recommend, prioritize, evaluate, map, or select."
 )
 
 

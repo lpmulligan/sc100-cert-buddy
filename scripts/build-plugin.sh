@@ -5,7 +5,7 @@
 # Usage:  ./scripts/build-plugin.sh
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-plugin="$root/plugin/sc500-cert-buddy"
+plugin="$root/plugin/sc100-cert-buddy"
 
 echo "Building plugin into $plugin"
 for d in agents commands skills hooks mcp-server; do

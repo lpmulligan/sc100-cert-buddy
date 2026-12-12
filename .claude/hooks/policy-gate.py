@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse policy gate for SC-500 Cert Buddy (Claude Code hook).
+"""PreToolUse policy gate for SC-100 Cert Buddy (Claude Code hook).
 
 WHY THIS EXISTS
 ---------------
@@ -52,7 +52,7 @@ def _deny(reason: str) -> None:
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": (
-                f"Blocked by SC-500 Cert Buddy policy gate: {reason}. "
+                f"Blocked by SC-100 Cert Buddy policy gate: {reason}. "
                 "Run it by hand if you truly intend this."
             ),
         }

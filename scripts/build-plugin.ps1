@@ -1,14 +1,14 @@
 # Build the installable Claude Code plugin from the project primitives.
 #
 # Single source of truth is .claude/ and mcp-server/. This script copies those
-# into plugin/sc500-cert-buddy/ in the layout Claude Code plugins expect, and
+# into plugin/sc100-cert-buddy/ in the layout Claude Code plugins expect, and
 # writes the plugin-scoped .mcp.json and hooks/hooks.json. Re-run it after you
 # edit any agent, command, skill, hook, or the MCP server, then commit.
 #
 # Usage:  pwsh ./scripts/build-plugin.ps1
 $ErrorActionPreference = 'Stop'
 $root   = Split-Path -Parent $PSScriptRoot
-$plugin = Join-Path $root 'plugin\sc500-cert-buddy'
+$plugin = Join-Path $root 'plugin\sc100-cert-buddy'
 
 Write-Host "Building plugin into $plugin"
 

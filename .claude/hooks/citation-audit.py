@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PostToolUse citation audit for SC-500 Cert Buddy (Claude Code hook).
+"""PostToolUse citation audit for SC-100 Cert Buddy (Claude Code hook).
 
 WHY THIS EXISTS
 ---------------

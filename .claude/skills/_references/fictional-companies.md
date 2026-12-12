@@ -1,6 +1,6 @@
 # WWL approved fictional names, cities, and resource conventions
 
-Canonical reference for SC-500 Cert Buddy item and lab generation. Use only these names. Always use the **entire** company name on every mention (write *Litware, Inc.*, not *Litware*; write *Contoso, Ltd.*, not *Contoso*). Randomize across the full list; do not default to Contoso, Ltd.
+Canonical reference for SC-100 Cert Buddy item, case study, and design exercise generation. Use only these names. Always use the **entire** company name on every mention (write *Litware, Inc.*, not *Litware*; write *Contoso, Ltd.*, not *Contoso*). Randomize across the full list; do not default to Contoso, Ltd.
 
 ## Approved companies
 

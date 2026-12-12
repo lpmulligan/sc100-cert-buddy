@@ -6,13 +6,13 @@
   },
   "plugins": [
     {
-      "name": "sc500-cert-buddy",
-      "description": "SC-500 study buddy for Claude Code: grounded questions, gradable security labs with license and cost gates, study plans, and a FastMCP server. Based on AI-901 Cert Buddy by Tim Warner.",
+      "name": "sc100-cert-buddy",
+      "description": "SC-100 (Microsoft Cybersecurity Architect) study buddy for Claude Code: grounded questions, case studies, gradable design exercises, study plans, and a FastMCP server. Adapted from SC-500 Cert Buddy, based on AI-901 Cert Buddy by Tim Warner.",
       "source": {
         "type": "github",
         "owner": "lpmulligan",
-        "repo": "sc500-cert-buddy",
-        "path": "plugin/sc500-cert-buddy",
+        "repo": "sc100-cert-buddy",
+        "path": "plugin/sc100-cert-buddy",
         "ref": "main"
       }
     }
