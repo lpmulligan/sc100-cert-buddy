@@ -165,7 +165,7 @@ Three Agent Skills in `.claude/skills/`, auto-discovered by Claude Code from the
 | **sc100-lab-creator** | Auto-gradable design exercises, with an optional validate section behind a license and cost gate, a no-license path, and cleanup |
 | **sc100-study-planner** | Personalized study plans across the four SC-100 domains and 14 sub-areas |
 
-Shared reference material the skills draw on lives in `.claude/skills/_references/`: the objective domain, the design exercise matrix, the glossary, the exam-writing rules, and the approved fictional companies.
+Shared reference material the skills draw on lives in `.claude/skills/_references/`: the objective domain, the design exercise matrix, the MCRA and MCSB v2 framework alignment, the glossary, the exam-writing rules, and the approved fictional companies.
 
 ## Hooks
 
@@ -248,7 +248,7 @@ sc100-cert-buddy/
       sc100-item-creator/SKILL.md    Exam question and case-study generation
       sc100-lab-creator/SKILL.md     Design exercise generation
       sc100-study-planner/SKILL.md   Personalized study plan generation
-      _references/                   Objective domain, exercise matrix, glossary, exam-writing rules, companies
+      _references/                   Objective domain, exercise matrix, MCRA and MCSB alignment, glossary, exam-writing rules, companies
     hooks/
       session-start.py               SessionStart: prime the rules
       prompt-context.py              UserPromptSubmit: keep the rules in front of the model

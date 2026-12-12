@@ -68,6 +68,45 @@ DOMAINS: dict[str, dict[str, Any]] = {
     },
 }
 
+# Framework alignment vocabulary. Mirrors
+# .claude/skills/_references/sc100-framework-alignment.md: MCRA December 2026
+# anchors and the MCSB v2 control catalog (domain prefix -> highest control
+# number). Keep the two in sync when Microsoft publishes a new release.
+MCRA_ANCHORS: frozenset[str] = frozenset({
+    "MCRA-SAF", "MCRA-BESTPRACTICE", "MCRA-RAMP", "MCRA-ZEROTRUST",
+    "MCRA-CRITICALASSETS", "MCRA-ATTACKCHAIN", "MCRA-CAPABILITIES", "MCRA-ROLES",
+    "MCRA-AI", "MCRA-ACCESS", "MCRA-IDGOV", "MCRA-SECOPS", "MCRA-DATA",
+    "MCRA-OT", "MCRA-MULTICLOUD", "MCRA-DEVSECOPS",
+})
+MCSB_V2_CONTROLS: dict[str, int] = {
+    "NS": 10, "IM": 8, "PA": 8, "DP": 8, "AM": 5, "LT": 7,
+    "IR": 7, "PV": 7, "ES": 3, "BR": 4, "DS": 7, "AI": 7,
+}
+
+
+def _framework_issues(framework: Any) -> list[str]:
+    """Check an item's MCRA anchors and MCSB v2 control IDs against the vocabulary."""
+    if not isinstance(framework, dict):
+        return ["Add a framework object with 'mcra' (MCRA anchors) and 'mcsb' (MCSB v2 control IDs)."]
+    issues: list[str] = []
+    mcra = framework.get("mcra")
+    if not isinstance(mcra, list) or not 1 <= len(mcra) <= 3:
+        issues.append("framework.mcra must list one to three MCRA anchors.")
+    else:
+        for anchor in mcra:
+            if anchor not in MCRA_ANCHORS:
+                issues.append(f"Unknown MCRA anchor '{anchor}'; use one from sc100-framework-alignment.md.")
+    mcsb = framework.get("mcsb")
+    if not isinstance(mcsb, list) or not 1 <= len(mcsb) <= 4:
+        issues.append("framework.mcsb must list one to four MCSB v2 control IDs.")
+    else:
+        for control in mcsb:
+            match = re.fullmatch(r"([A-Z]{2})-(\d+)", str(control))
+            if not match or not 1 <= int(match.group(2)) <= MCSB_V2_CONTROLS.get(match.group(1), 0):
+                issues.append(f"'{control}' is not an MCSB v2 control ID (for example PA-2 or DP-4).")
+    return issues
+
+
 # In-memory progress. A production build would persist this; for a teaching
 # server we keep it in process so the progress resource has something honest
 # to report during a session.
@@ -126,6 +165,9 @@ def score_answer(item_id: int, chosen: str) -> dict[str, Any]:
         "answer": correct,
         "rationale": item["rationale"],
         "references": item.get("references", []),
+        # Revealed only after the learner answers: an MCSB control title can
+        # give away the answer, so next_question never returns this.
+        "framework": item.get("framework", {}),
     }
 
 
@@ -136,6 +178,10 @@ def validate_item(item: dict[str, Any]) -> dict[str, Any]:
     Returns a STRUCTURED list of issues rather than prose, so an agentic loop
     can read the issues and repair the item. An empty issues list means valid.
     This is the structured-error pattern the repair step depends on.
+
+    It also checks the framework alignment tags: one to three MCRA anchors and
+    one to four MCSB v2 control IDs, from the vocabulary in
+    .claude/skills/_references/sc100-framework-alignment.md.
 
     Stems are scenario-first, so the WWL question-sentence rules apply to the
     final sentence only. "do" is banned as an auxiliary ("Which service do you
@@ -164,6 +210,7 @@ def validate_item(item: dict[str, Any]) -> dict[str, Any]:
     rationale = item.get("rationale", {})
     if isinstance(choices, dict) and set(rationale) != set(choices):
         issues.append("Provide a rationale for every choice.")
+    issues.extend(_framework_issues(item.get("framework")))
     return {"valid": not issues, "issues": issues}
 
 
@@ -221,7 +268,12 @@ def generate_item(domain: str = "secops-identity", topic: str = "") -> dict[str,
         "You are an SC-100 (Microsoft Cybersecurity Architect) exam item writer. "
         "Write ONE original, expert-level multiple-choice item as strict JSON "
         "with keys: domain, objective, stem, choices (A-D), answer, rationale "
-        "(A-D), references. The scenario forces an architect decision: "
+        "(A-D), references, framework. framework is an object with 'mcra' (one "
+        "to three anchors from: " + ", ".join(sorted(MCRA_ANCHORS)) + ") and "
+        "'mcsb' (one to four Microsoft cloud security benchmark v2 control IDs, "
+        "for example PA-2, DP-4, or AI-4; never v1 numbering). The correct "
+        "answer satisfies the primary MCSB control, and the scenario reflects "
+        "the primary MCRA anchor (December 2026 release). The scenario forces an architect decision: "
         "recommend, prioritize, evaluate, map, or select, aligned to Zero Trust, "
         "MCRA, MCSB, CAF, or WAF. The final sentence of the stem is a question "
         "ending in '?' that starts with What or Which and uses 'should'. No "
@@ -305,6 +357,7 @@ def grade_lab(answer_key: dict[str, Any], submission: dict[str, Any]) -> dict[st
             "submitted": submitted,
             "points": points,
             "passed": passed,
+            "mcsb": check.get("mcsb"),
         })
 
     partial = no_license or design_only
@@ -318,6 +371,7 @@ def grade_lab(answer_key: dict[str, Any], submission: dict[str, Any]) -> dict[st
         "check_count": len(results),
         "skipped_requires_license": skipped,
         "skipped_hands_on": skipped_hands_on,
+        "framework": answer_key.get("framework", {}),
         "results": results,
     }
 

@@ -28,6 +28,7 @@ There is no application to build. The artifacts are agent definitions, skills, s
 2. Use `microsoft_docs_search` for breadth, then `microsoft_docs_fetch` for full-page detail, and `microsoft_code_sample_search` when Azure CLI, Azure PowerShell, Microsoft Graph PowerShell, Bicep, or KQL syntax accuracy matters.
 3. **Cite a real Microsoft Learn URL** for every question, case study, and design exercise. Never invent a URL. If you cannot ground a claim, say so and stop.
 4. Pick objectives from `.claude/skills/_references/sc100-objective-domain.md` (a verbatim Microsoft Learn sync). The exercise type and validation tier for every objective live in `.claude/skills/_references/sc100-lab-requirements.md`.
+5. **Align to MCRA and MCSB.** Every item, case study question, and design exercise aligns to the Microsoft Cybersecurity Reference Architectures (MCRA, December 2026 release) and the Microsoft cloud security benchmark (MCSB) v2, the 12-domain version that supersedes v1. The MCRA anchor vocabulary, the MCSB v2 control catalog, and the objective-to-framework map live in `.claude/skills/_references/sc100-framework-alignment.md`. Items reveal their tags in Phase 2 only; the `cert-buddy` MCP tool `validate_item` rejects an item without valid tags.
 
 ## SC-100 canonical facts
 

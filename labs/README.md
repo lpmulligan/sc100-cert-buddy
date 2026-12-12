@@ -27,9 +27,10 @@ The ransomware exercise includes a sample `submission.json`, so you can try `/gr
   "objective": "2.2.6 Validate the alignment of Conditional Access policies with a Zero Trust strategy",
   "domain": "secops-identity",
   "exercise_type": "DESIGN+VALIDATE",
+  "framework": { "mcra": ["MCRA-ZEROTRUST", "MCRA-ACCESS"], "mcsb": ["IM-7", "IM-6", "PA-5"] },
   "total_points": 100,
   "checks": [
-    { "id": "policy_exclusion", "description": "Accounts every policy excludes (Requirement 3)", "expected": "emergency access accounts", "accept": ["break-glass accounts", "break-glass"], "points": 14 },
+    { "id": "policy_exclusion", "description": "Accounts every policy excludes (Requirement 3)", "expected": "emergency access accounts", "accept": ["break-glass accounts", "break-glass"], "mcsb": "PA-5", "points": 14 },
     { "id": "rollout_state",    "description": "Initial state of every new policy (Requirement 4)", "expected": "report-only", "accept": ["report only"], "points": 14 },
     { "id": "policy1_state",    "description": "State shown for Policy1 in the policy list", "expected": "report-only", "points": 7, "hands_on": true, "requires_license": true },
     { "id": "cleanup_done",     "description": "Policy1 deleted from the lab tenant", "expected": "yes", "points": 3, "hands_on": true, "requires_license": true }
@@ -44,10 +45,13 @@ The ransomware exercise includes a sample `submission.json`, so you can try `/gr
 | `expected` | yes | The canonical short answer |
 | `accept` | no | Extra values that also pass, such as abbreviations and alternative spellings |
 | `points` | yes | Points for the check. The sum should equal `total_points` |
+| `mcsb` | yes | The check's primary Microsoft cloud security benchmark (MCSB) v2 control ID, from `.claude/skills/_references/sc100-framework-alignment.md` |
 | `hands_on` | no | `true` for checks in the **Validate the design** section |
 | `requires_license` | no | `true` for checks that the no-license path cannot complete |
 
 Design checks usually carry 70 to 100 percent of the points.
+
+The top-level `framework` object lists the exercise's MCRA anchors and MCSB v2 controls (primary first). The grader echoes `framework` and each check's `mcsb`, so you can see which benchmark controls you missed.
 
 ## submission.json shape
 

@@ -13,6 +13,7 @@ description: Generates a personalized SC-100 study plan based on the learner's s
 
 - `.claude/skills/_references/sc100-objective-domain.md` (canonical SC-100 skills measured, synced verbatim from the Microsoft Learn study guide)
 - `.claude/skills/_references/sc100-lab-requirements.md` (exercise type and optional validation tier for every objective)
+- `.claude/skills/_references/sc100-framework-alignment.md` (MCRA December 2026 anchors and MCSB v2 controls for every objective)
 - Microsoft Learn (access via the **Microsoft Learn MCP server** `mslearn` using `microsoft_docs_search` for current module URLs)
 - Use `microsoft_docs_fetch` to verify Learn module links are current and active
 
@@ -84,9 +85,11 @@ Re-verify each link with `microsoft_docs_fetch` before you place it in a plan. I
      - Estimated study hours (level 1-2: 10-14 hours, level 3: 6-8 hours, level 4-5: 2-4 hours; scale by the chosen window).
      - The matching module from the official training table above, plus one or two framework or product pages from Learn (grounded through `mslearn`; do not invent URLs).
      - Key skills to focus on (pulled from `.claude/skills/_references/sc100-objective-domain.md`).
+     - **Framework lens:** the MCRA anchors and MCSB v2 control domains for the sub-area, from `.claude/skills/_references/sc100-framework-alignment.md`. Link the MCRA overview page and the matching MCSB v2 domain pages, so the learner studies each product as part of a reference architecture and a benchmark control, not in isolation.
      - The exercise status for this learner (**Validate-ready**, **Partly validate-ready**, or **Design only**).
      - A pointer to `/quiz domain=<key>`, `/case-study domain=<key>`, and `/lab <objective>` for that sub-area.
    - Schedule at least one interactive case-study module per learning path, and one `/case-study` session per week.
+   - Schedule one framework session early in the window: read the MCRA overview (https://learn.microsoft.com/security/zero-trust/microsoft-reference-architecture), walk the December 2026 deck's RaMP top 10, Zero Trust user access, SecOps, data security, and AI security diagrams, and skim the MCSB v2 overview (https://learn.microsoft.com/security/benchmark/azure/overview).
    - Recommend the official Practice Assessment ([aka.ms/SC100-PA](http://aka.ms/SC100-PA)) once in the middle of the window and again in the final week.
    - Include a total estimated hours range at the bottom, broken into per-day or per-week targets that fit the chosen window.
 
@@ -99,7 +102,7 @@ Re-verify each link with `microsoft_docs_fetch` before you place it in a plan. I
 Anchor searches to current product and framework names:
 
 - **Resiliency** -- ransomware protection and RaMP, Azure Backup security (MUA, immutable vault, soft delete), Azure Site Recovery, update management
-- **Frameworks** -- Zero Trust Guidance Center, Zero Trust adoption framework, MCRA, MCSB v2, CAF secure methodology, WAF security pillar, Azure landing zones, DevSecOps
+- **Frameworks** -- Zero Trust Guidance Center, Zero Trust adoption framework, MCRA (December 2026: RaMP top 10, human-agent operating model, AI security), MCSB v2 (12 domains, including DevOps security and AI security), CAF secure methodology, WAF security pillar, Azure landing zones, DevSecOps
 - **SecOps** -- Microsoft Defender XDR, Microsoft Sentinel, unified security operations platform, Purview Audit, automation rules and playbooks, MITRE ATT&CK coverage
 - **Identity** -- Microsoft Entra Agent ID, Conditional Access, continuous access evaluation, protected actions, Microsoft Entra External ID, Verified ID, Microsoft Entra Connect and Cloud Sync, AD DS security, Azure Key Vault
 - **Privileged access** -- enterprise access model, privileged access workstations, PIM, entitlement management, access reviews, CIEM in Defender CSPM

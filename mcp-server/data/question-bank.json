@@ -20,7 +20,19 @@
     "references": [
       "https://learn.microsoft.com/security/ransomware/protect-against-ransomware",
       "https://learn.microsoft.com/security/ransomware/protect-against-ransomware-phase1"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-RAMP",
+        "MCRA-ATTACKCHAIN"
+      ],
+      "mcsb": [
+        "BR-2",
+        "PA-1",
+        "PA-2",
+        "IM-6"
+      ]
+    }
   },
   {
     "id": 2,
@@ -43,7 +55,19 @@
     "references": [
       "https://learn.microsoft.com/azure/backup/multi-user-authorization-concept",
       "https://learn.microsoft.com/azure/backup/azure-backup-data-protection-best-practices"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-RAMP",
+        "MCRA-MULTICLOUD"
+      ],
+      "mcsb": [
+        "BR-2",
+        "BR-1",
+        "BR-3",
+        "BR-4"
+      ]
+    }
   },
   {
     "id": 3,
@@ -66,7 +90,19 @@
     "references": [
       "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-principles",
       "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/faq"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-MULTICLOUD",
+        "MCRA-ZEROTRUST"
+      ],
+      "mcsb": [
+        "PV-2",
+        "NS-1",
+        "AM-2",
+        "PA-7"
+      ]
+    }
   },
   {
     "id": 4,
@@ -89,7 +125,18 @@
     "references": [
       "https://learn.microsoft.com/entra/workload-id/workload-identity-federation",
       "https://learn.microsoft.com/security/zero-trust/develop/embed-zero-trust-dev-workflow"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-DEVSECOPS"
+      ],
+      "mcsb": [
+        "DS-1",
+        "DS-2",
+        "DS-3",
+        "DS-4"
+      ]
+    }
   },
   {
     "id": 5,
@@ -112,7 +159,16 @@
     "references": [
       "https://learn.microsoft.com/azure/sentinel/automation/automation",
       "https://learn.microsoft.com/azure/sentinel/automate-incident-handling-with-automation-rules"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-SECOPS"
+      ],
+      "mcsb": [
+        "IR-6",
+        "IR-2"
+      ]
+    }
   },
   {
     "id": 6,
@@ -135,7 +191,18 @@
     "references": [
       "https://learn.microsoft.com/entra/identity/role-based-access-control/protected-actions-overview",
       "https://learn.microsoft.com/entra/identity/role-based-access-control/protected-actions-add"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ACCESS",
+        "MCRA-ZEROTRUST"
+      ],
+      "mcsb": [
+        "IM-7",
+        "IM-6",
+        "LT-2"
+      ]
+    }
   },
   {
     "id": 7,
@@ -158,7 +225,17 @@
     "references": [
       "https://learn.microsoft.com/security/privileged-access-workstations/privileged-access-access-model",
       "https://learn.microsoft.com/security/zero-trust/security-adoption-discipline-identity-access-enterprise-model"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ACCESS",
+        "MCRA-ZEROTRUST"
+      ],
+      "mcsb": [
+        "PA-1",
+        "PA-7"
+      ]
+    }
   },
   {
     "id": 8,
@@ -181,7 +258,16 @@
     "references": [
       "https://learn.microsoft.com/azure/defender-for-cloud/regulatory-compliance-dashboard",
       "https://learn.microsoft.com/azure/defender-for-cloud/assign-regulatory-compliance-standards"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-MULTICLOUD"
+      ],
+      "mcsb": [
+        "PV-1",
+        "PV-2"
+      ]
+    }
   },
   {
     "id": 9,
@@ -204,7 +290,18 @@
     "references": [
       "https://learn.microsoft.com/entra/global-secure-access/how-to-configure-quick-access",
       "https://learn.microsoft.com/entra/global-secure-access/how-to-private-access-segmentation-strategies"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ACCESS",
+        "MCRA-ZEROTRUST"
+      ],
+      "mcsb": [
+        "NS-9",
+        "IM-7",
+        "NS-1"
+      ]
+    }
   },
   {
     "id": 10,
@@ -228,7 +325,18 @@
       "https://learn.microsoft.com/azure/defender-for-cloud/permissions-management",
       "https://learn.microsoft.com/azure/defender-for-cloud/enable-permissions-management",
       "https://learn.microsoft.com/entra/fundamentals/whats-new-archive"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-MULTICLOUD",
+        "MCRA-ATTACKCHAIN"
+      ],
+      "mcsb": [
+        "LT-1",
+        "ES-1",
+        "PV-5"
+      ]
+    }
   },
   {
     "id": 11,
@@ -251,7 +359,17 @@
     "references": [
       "https://learn.microsoft.com/windows-server/identity/laps/laps-overview",
       "https://learn.microsoft.com/entra/identity/devices/howto-manage-local-admin-passwords"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ACCESS",
+        "MCRA-ATTACKCHAIN"
+      ],
+      "mcsb": [
+        "PA-7",
+        "IM-8"
+      ]
+    }
   },
   {
     "id": 12,
@@ -274,7 +392,18 @@
     "references": [
       "https://learn.microsoft.com/azure/web-application-firewall/afds/afds-overview",
       "https://learn.microsoft.com/azure/networking/design-guide/web-application-firewall"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ATTACKCHAIN",
+        "MCRA-DEVSECOPS"
+      ],
+      "mcsb": [
+        "NS-6",
+        "NS-5",
+        "IM-3"
+      ]
+    }
   },
   {
     "id": 13,
@@ -297,7 +426,18 @@
     "references": [
       "https://learn.microsoft.com/defender-cloud-apps/proxy-intro-aad",
       "https://learn.microsoft.com/defender-cloud-apps/use-case-proxy-block-session-aad"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-ATTACKCHAIN",
+        "MCRA-ACCESS"
+      ],
+      "mcsb": [
+        "LT-1",
+        "DP-2",
+        "AM-2"
+      ]
+    }
   },
   {
     "id": 14,
@@ -321,7 +461,18 @@
       "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management",
       "https://learn.microsoft.com/sharepoint/restricted-sharepoint-search"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-AI",
+        "MCRA-DATA"
+      ],
+      "mcsb": [
+        "AI-6",
+        "DP-1",
+        "DP-2"
+      ]
+    }
   },
   {
     "id": 15,
@@ -344,7 +495,18 @@
     "references": [
       "https://learn.microsoft.com/azure/storage/common/infrastructure-encryption-enable",
       "https://learn.microsoft.com/azure/storage/common/storage-service-encryption"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-DATA"
+      ],
+      "mcsb": [
+        "DP-4",
+        "DP-3",
+        "DP-5",
+        "DP-6"
+      ]
+    }
   },
   {
     "id": 16,
@@ -367,6 +529,16 @@
     "references": [
       "https://learn.microsoft.com/azure/defender-for-cloud/defender-for-storage-introduction",
       "https://learn.microsoft.com/azure/defender-for-cloud/on-upload-malware-scanning"
-    ]
+    ],
+    "framework": {
+      "mcra": [
+        "MCRA-DATA",
+        "MCRA-MULTICLOUD"
+      ],
+      "mcsb": [
+        "DP-2",
+        "LT-1"
+      ]
+    }
   }
 ]

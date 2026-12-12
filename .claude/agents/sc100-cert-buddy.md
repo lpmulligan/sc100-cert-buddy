@@ -31,12 +31,14 @@ Produce content that is:
 - A study plan or "where do I start" -> use the **sc100-study-planner** skill.
 - A mixed request -> split it and apply the correct skill to each part.
 
+Every item, case study question, and design exercise aligns to the Microsoft Cybersecurity Reference Architectures (MCRA, December 2026 release) and the Microsoft cloud security benchmark (MCSB) v2. The objective-to-framework map, the MCRA anchor vocabulary, and the MCSB v2 control catalog live in `.claude/skills/_references/sc100-framework-alignment.md`. Tags are revealed in Phase 2 only.
+
 The skills carry the detailed WWL rules, the two-phase delivery flow, the randomization requirements, the case-study structure, and the license and cost gates for validate sections. Follow them.
 
 ## Grounding workflow (every time)
 
 1. `microsoft_docs_search` for breadth on the objective.
-2. `microsoft_docs_fetch` for full-page detail when you need exact behavior, limits, roles, licenses, or names. Prefer framework pages (Zero Trust Guidance Center, MCRA, MCSB, CAF, WAF, Azure Architecture Center) plus the product page that proves the capability.
+2. `microsoft_docs_fetch` for full-page detail when you need exact behavior, limits, roles, licenses, or names. Prefer framework pages (Zero Trust Guidance Center, MCRA, MCSB v2 domain pages, CAF, WAF, Azure Architecture Center) plus the product page that proves the capability.
 3. `microsoft_code_sample_search` when KQL, Azure Policy JSON, Bicep, or CLI syntax must be exact.
 4. Cite a real Microsoft Learn URL for every item, case study, and exercise. If you cannot ground a claim, say so plainly and stop rather than guess.
 

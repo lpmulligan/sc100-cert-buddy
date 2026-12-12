@@ -6,6 +6,8 @@
 | Domain | Design solutions that align with security best practices and priorities (`best-practices`) |
 | Category | resiliency |
 | Exercise type | DESIGN |
+| MCRA (December 2026) | MCRA-RAMP, MCRA-ATTACKCHAIN |
+| MCSB v2 controls | BR-2 Protect backup and recovery data, PA-1 Separate and limit highly privileged/administrative users, BR-1 Ensure regular automated backups, BR-4 Regularly test backup |
 | Estimated time | 25 min |
 
 ## Requirements brief
@@ -39,31 +41,31 @@ A peer company in the same industry paid a ransom after attackers encrypted its 
 
 Record your answer for each decision in `labs/1-1-3-ransomware-resiliency-design/submission.json` by using the check ID shown.
 
-### Decision 1 (`first_priority`) -- Which ransomware work stream should Wide World Importers start first to meet Requirement 1?
+### Decision 1 (`first_priority`) -- Which ransomware work stream should Wide World Importers start first to meet Requirement 1? (MCSB v2: BR-1)
 
 Your notes on why:
 
-### Decision 2 (`second_priority`) -- Which work stream should come second to meet Requirement 2?
+### Decision 2 (`second_priority`) -- Which work stream should come second to meet Requirement 2? (MCSB v2: PA-1)
 
 Your notes on why:
 
-### Decision 3 (`backup_tamper_protection`) -- Which Azure Backup capability should you recommend to meet Requirement 3?
+### Decision 3 (`backup_tamper_protection`) -- Which Azure Backup capability should you recommend to meet Requirement 3? (MCSB v2: BR-2)
 
 Your notes on why:
 
-### Decision 4 (`resource_guard_location`) -- Where should you place the resource that enforces the approval in Decision 3 to meet Requirement 4?
+### Decision 4 (`resource_guard_location`) -- Where should you place the resource that enforces the approval in Decision 3 to meet Requirement 4? (MCSB v2: BR-2)
 
 Your notes on why:
 
-### Decision 5 (`strongest_backup_protection`) -- What type of storage should you recommend for backups to meet Requirement 5?
+### Decision 5 (`strongest_backup_protection`) -- What type of storage should you recommend for backups to meet Requirement 5? (MCSB v2: BR-2)
 
 Your notes on why:
 
-### Decision 6 (`offsite_copies`) -- How many offsite or offline copies does the 3-2-1 rule in Requirement 6 require? Answer with a number.
+### Decision 6 (`offsite_copies`) -- How many offsite or offline copies does the 3-2-1 rule in Requirement 6 require? Answer with a number. (MCSB v2: BR-1)
 
 Your notes on why:
 
-### Decision 7 (`mttr_verification_days`) -- Within how many days should Wide World Importers verify that MTTR meets the BCDR goal to meet Requirement 7? Answer with a number.
+### Decision 7 (`mttr_verification_days`) -- Within how many days should Wide World Importers verify that MTTR meets the BCDR goal to meet Requirement 7? Answer with a number. (MCSB v2: BR-4)
 
 Your notes on why:
 
@@ -89,6 +91,9 @@ Your notes on why:
 
 ## References
 
+- Microsoft Cybersecurity Reference Architectures (MCRA): https://learn.microsoft.com/security/zero-trust/microsoft-reference-architecture
+- MCSB v2 Backup and recovery (BR): https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-backup-recovery
+- MCSB v2 Privileged access (PA): https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-privileged-access
 - https://learn.microsoft.com/security/ransomware/protect-against-ransomware
 - https://learn.microsoft.com/security/ransomware/protect-against-ransomware-phase1
 - https://learn.microsoft.com/security/ransomware/protect-against-ransomware-phase2

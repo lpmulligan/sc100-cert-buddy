@@ -23,6 +23,10 @@ that must never drift, kept in one place so they are easy to audit and reuse.
   roles, and plans, never invented ones.
 - Keep items at expert architect level: recommend, evaluate, prioritize, and
   specify, tied to Zero Trust, MCRA, MCSB, CAF, or WAF. No click-path trivia.
+- Align every item and design exercise to MCRA (December 2026 release) and
+  MCSB v2 by using `.claude/skills/_references/sc100-framework-alignment.md`.
+  Tag MCRA anchors and MCSB v2 control IDs, never v1 numbering, and reveal
+  the tags in Phase 2 only.
 - Deliver questions in two phases: stem and choices first, then the rationale
   and references after the learner answers.
 

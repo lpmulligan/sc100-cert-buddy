@@ -30,9 +30,10 @@ Two MWSG conventions overridden by WWL for exam items:
 **Required sources:**
 
 - Microsoft Learn (truth source for objectives, frameworks, and product behavior). Access via the **Microsoft Learn MCP server** `mslearn` using `microsoft_docs_search` and `microsoft_docs_fetch`.
-- Key framework anchors on Learn: Zero Trust Guidance Center (`/security/zero-trust/`), MCRA (`/security/cybersecurity-reference-architecture/mcra`), MCSB (`/security/benchmark/azure/`), CAF secure methodology (`/azure/cloud-adoption-framework/secure/`), Azure Well-Architected Framework security pillar (`/azure/well-architected/security/`), privileged access and the enterprise access model (`/security/privileged-access-workstations/`), and ransomware protection (`/security/ransomware/`).
+- Key framework anchors on Learn: Zero Trust Guidance Center (`/security/zero-trust/`), MCRA (`/security/zero-trust/microsoft-reference-architecture`, December 2026 release), MCSB v2 (`/security/benchmark/azure/overview` and the `mcsb-v2-<domain>` pages), CAF secure methodology (`/azure/cloud-adoption-framework/secure/`), Azure Well-Architected Framework security pillar (`/azure/well-architected/security/`), privileged access and the enterprise access model (`/security/privileged-access-workstations/`), and ransomware protection (`/security/ransomware/`).
 - Microsoft Learn code samples (only when an item shows KQL, Azure Policy JSON, Bicep, or CLI syntax). Access via `microsoft_code_sample_search`.
 - Canonical SC-100 objective domain file: `.claude/skills/_references/sc100-objective-domain.md` (verbatim mirror, dated 2026-12-12).
+- Framework alignment file: `.claude/skills/_references/sc100-framework-alignment.md` (MCRA anchor vocabulary, MCSB v2 control catalog, and the objective-to-framework map).
 
 Grounding-first rule: query the Microsoft Learn MCP before any other source. Never substitute generic web search.
 
@@ -58,6 +59,16 @@ SC-100 measures architecture judgment, not configuration recall. Every item shou
 - **Select** between similar Microsoft services, for example Microsoft Entra Private Access versus Azure VPN Gateway, Defender CSPM versus Foundational CSPM, Microsoft Sentinel versus Microsoft Defender XDR alone, or Microsoft Purview Information Protection versus Azure Storage encryption.
 
 Avoid portal click paths, cmdlet parameters, and SKU trivia unless the objective itself is about that detail. Default Bloom levels are **Analyze** and **Evaluate**; use **Apply** for easier items.
+
+## Framework alignment: MCRA and MCSB (mandatory)
+
+Every item aligns to the **Microsoft Cybersecurity Reference Architectures (MCRA)**, December 2026 release, and the **Microsoft cloud security benchmark (MCSB) v2**. Follow `.claude/skills/_references/sc100-framework-alignment.md`:
+
+- Look up the objective's row in the objective map. Take the primary MCRA anchor and the primary MCSB v2 control from it.
+- Build the scenario around an MCRA idea, not just a product: a RaMP priority, a Zero Trust principle, a critical-asset path, an access pathway, an attack-chain stage, or a reference-architecture building block.
+- The correct answer satisfies the primary MCSB control's security principle. At least one distractor fails that control in a realistic way, for example standing access where PA-2 calls for just-in-time access.
+- Use MCSB v2 control IDs (for example `PA-2`, `DP-4`, `AI-4`), never v1 numbering. Label a per-service security baseline as "MCSB v1 baseline".
+- Tags appear only in Phase 2, because an MCSB control title can give away the answer.
 
 ## Style and word usage (WWL, mandatory)
 
@@ -273,7 +284,7 @@ Position must carry no signal.
 ## Workflow
 
 1. Pull the target objective from `.claude/skills/_references/sc100-objective-domain.md` (or query the Microsoft Learn MCP server `mslearn` for the SC-100 study guide if the file is unavailable).
-2. Ground the intended correct design in Microsoft Learn using `microsoft_docs_search` first, then `microsoft_docs_fetch` for full-page detail. Prefer framework and architecture pages (Zero Trust, MCRA, MCSB, CAF, WAF, Azure Architecture Center) plus the product page that proves the capability.
+2. Look up the objective in `.claude/skills/_references/sc100-framework-alignment.md` and note its MCRA anchors and MCSB v2 controls. Ground the intended correct design in Microsoft Learn using `microsoft_docs_search` first, then `microsoft_docs_fetch` for full-page detail. Prefer framework and architecture pages (Zero Trust, MCRA, MCSB, CAF, WAF, Azure Architecture Center) plus the product page that proves the capability.
 3. If the item shows KQL, Azure Policy JSON, Bicep, or CLI, run `microsoft_code_sample_search` to confirm syntax.
 4. Pick a random WWL-approved fictional company. Draft a scenario that states the current environment, the goal, and the constraints, then forces one architect decision.
 5. Randomly assign the correct answer to A, B, C, or D. Write 1 correct answer and 3 distractors based on common-but-wrong architecture assumptions (a real service that solves a neighboring problem, a control at the wrong layer, a feature that needs a license the scenario rules out, or the right service in the wrong order). After the batch is drafted, apply the **batch balance rule**.
@@ -308,6 +319,7 @@ Every fact a question depends on must appear in the brief. Never add a requireme
 - Apply the batch balance rule across the case study.
 - Do not repeat the brief in each question. If the learner asks, re-display the relevant section only.
 - Phase 2 rationale cites the requirement numbers from the brief that make the correct answer correct.
+- Spread the case study across at least two MCRA anchors, and include a `framework_alignment` block in each Phase 2.
 
 ## Invalid answer handling
 
@@ -359,7 +371,7 @@ Distractors reference real Microsoft security services, frameworks, features, ro
 **Phase 1 -- Question only:**
 
 - Show metadata, scenario stem, and choices (A-D).
-- Do **NOT** include correct answer, rationale, or references.
+- Do **NOT** include correct answer, rationale, references, or framework alignment tags.
 - End the message and wait for the user to reply.
 
 **Phase 2 -- Evaluation:**
@@ -369,6 +381,7 @@ Distractors reference real Microsoft security services, frameworks, features, ro
   - The correct answer letter.
   - Full rationale for every choice (exactly 2 sentences each).
   - References (Microsoft Learn URLs).
+  - Framework alignment (MCRA anchors and MCSB v2 controls).
 
 If multiple questions were requested, repeat the Phase 1 / Phase 2 cycle sequentially.
 
@@ -404,6 +417,11 @@ If multiple questions were requested, repeat the Phase 1 / Phase 2 cycle sequent
 - **references:**
   - "`<Microsoft Learn URL 1>`"
   - "`<Microsoft Learn URL 2 if needed>`"
+- **framework_alignment:**
+  - mcra: "`<1-3 anchors from the alignment file, primary first, for example MCRA-RAMP, MCRA-ATTACKCHAIN>`"
+  - mcsb: "`<1-4 MCSB v2 control IDs with titles, primary first, for example PA-2 Avoid standing access for user accounts and permissions>`"
+  - why: "`<1 sentence: how the correct answer satisfies the primary MCSB control and reflects the MCRA anchor>`"
+  - (Add the MCSB v2 domain page of the primary control to **references**.)
 - **quality_checklist:**
   - Stem starts with What or Which and uses *should* as the auxiliary.
   - No banned auxiliaries in the question sentence (can, must, might, do, would, may).
@@ -415,6 +433,7 @@ If multiple questions were requested, repeat the Phase 1 / Phase 2 cycle sequent
   - No contractions; minimal negatives; no trick phrasing.
   - Choices are parallel in grammar, length, and scope, and either all fragments or all complete sentences.
   - At least one Microsoft Learn reference is included.
+  - MCRA anchors and MCSB v2 controls come from the alignment file and match the objective map; tags appear in Phase 2 only.
   - All product names use current terminology (rename table).
   - Each rationale entry is exactly 2 sentences.
   - Correct answer position is randomized (not always A).
@@ -442,6 +461,7 @@ You are writing NEW SC-100 practice questions that feel exam-realistic without c
 2. Use `microsoft_code_sample_search` for KQL, Bicep, CLI, or policy syntax accuracy when applicable.
 3. Follow guardrails and output format exactly. For `case-study`, present the brief first, then the questions.
 4. Randomize the correct answer position across A, B, C, D and apply the batch balance rule.
+6. Align every item to MCRA (December 2026) and MCSB v2 by using `.claude/skills/_references/sc100-framework-alignment.md`, and add the `framework_alignment` block in Phase 2.
 5. Randomize the WWL-approved fictional company name (full list embedded above).
 
 Deliver {{count}} items.

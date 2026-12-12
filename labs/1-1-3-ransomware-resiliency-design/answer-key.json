@@ -3,14 +3,15 @@
   "objective": "1.1.3 Design solutions for mitigating ransomware attacks, including prioritization of BCDR and privileged access",
   "domain": "best-practices",
   "exercise_type": "DESIGN",
+  "framework": { "mcra": ["MCRA-RAMP", "MCRA-ATTACKCHAIN"], "mcsb": ["BR-2", "PA-1", "BR-1", "BR-4"] },
   "total_points": 100,
   "checks": [
-    { "id": "first_priority",              "description": "First ransomware work stream (Requirement 1)",                     "expected": "prepare a recovery plan",   "accept": ["recovery plan", "have a recovery plan", "prepare recovery plan", "phase 1", "step 1"], "points": 15 },
-    { "id": "second_priority",             "description": "Second ransomware work stream (Requirement 2)",                    "expected": "protect privileged roles",  "accept": ["limit the scope of damage", "limit scope of damage", "protect privileged access", "privileged access", "phase 2", "step 2"], "points": 15 },
-    { "id": "backup_tamper_protection",    "description": "Azure Backup capability that requires approval for critical operations (Requirement 3)", "expected": "multiuser authorization", "accept": ["multi-user authorization", "MUA", "Resource Guard", "multiuser authorization with Resource Guard"], "points": 15 },
-    { "id": "resource_guard_location",     "description": "Where the Resource Guard is placed (Requirement 4)",               "expected": "separate tenant",           "accept": ["different tenant", "another tenant", "security tenant", "a separate tenant"], "points": 15 },
-    { "id": "strongest_backup_protection", "description": "Strongest backup storage protection (Requirement 5)",              "expected": "immutable storage",         "accept": ["immutable", "immutability", "immutable backups", "online immutable storage", "immutable blob storage", "immutable vault", "offline storage", "offline backups"], "points": 15 },
-    { "id": "offsite_copies",              "description": "Offsite or offline copies required by the 3-2-1 rule (Requirement 6)", "expected": "1",                     "accept": ["one"], "points": 10 },
-    { "id": "mttr_verification_days",      "description": "Days within which MTTR is verified against the BCDR goal (Requirement 7)", "expected": "30",              "accept": ["30 days", "thirty"], "points": 15 }
+    { "id": "first_priority",              "description": "First ransomware work stream (Requirement 1)",                     "expected": "prepare a recovery plan",   "accept": ["recovery plan", "have a recovery plan", "prepare recovery plan", "phase 1", "step 1"], "mcsb": "BR-1", "points": 15 },
+    { "id": "second_priority",             "description": "Second ransomware work stream (Requirement 2)",                    "expected": "protect privileged roles",  "accept": ["limit the scope of damage", "limit scope of damage", "protect privileged access", "privileged access", "phase 2", "step 2"], "mcsb": "PA-1", "points": 15 },
+    { "id": "backup_tamper_protection",    "description": "Azure Backup capability that requires approval for critical operations (Requirement 3)", "expected": "multiuser authorization", "accept": ["multi-user authorization", "MUA", "Resource Guard", "multiuser authorization with Resource Guard"], "mcsb": "BR-2", "points": 15 },
+    { "id": "resource_guard_location",     "description": "Where the Resource Guard is placed (Requirement 4)",               "expected": "separate tenant",           "accept": ["different tenant", "another tenant", "security tenant", "a separate tenant"], "mcsb": "BR-2", "points": 15 },
+    { "id": "strongest_backup_protection", "description": "Strongest backup storage protection (Requirement 5)",              "expected": "immutable storage",         "accept": ["immutable", "immutability", "immutable backups", "online immutable storage", "immutable blob storage", "immutable vault", "offline storage", "offline backups"], "mcsb": "BR-2", "points": 15 },
+    { "id": "offsite_copies",              "description": "Offsite or offline copies required by the 3-2-1 rule (Requirement 6)", "expected": "1",                     "accept": ["one"], "mcsb": "BR-1", "points": 10 },
+    { "id": "mttr_verification_days",      "description": "Days within which MTTR is verified against the BCDR goal (Requirement 7)", "expected": "30",              "accept": ["30 days", "thirty"], "mcsb": "BR-4", "points": 15 }
   ]
 }

@@ -60,8 +60,20 @@ The **azure-principal-architect** subagent is a good pair for exercises that wei
 - Microsoft Learn code samples for any CLI, PowerShell, Microsoft Graph PowerShell, Bicep, KQL, or policy JSON in a validate section. Access via `microsoft_code_sample_search`.
 - Canonical SC-100 objective domain file: `.claude/skills/_references/sc100-objective-domain.md`.
 - Exercise type and license matrix: `.claude/skills/_references/sc100-lab-requirements.md`.
+- Framework alignment file: `.claude/skills/_references/sc100-framework-alignment.md` (MCRA December 2026 anchors, MCSB v2 control catalog, and the objective-to-framework map).
 
 Always ground first. Do not invent service capabilities, roles, SKUs, plan names, frameworks, or portal paths.
+
+## Framework alignment: MCRA and MCSB (mandatory)
+
+Every exercise aligns to the **Microsoft Cybersecurity Reference Architectures (MCRA)**, December 2026 release, and the **Microsoft cloud security benchmark (MCSB) v2**. Use `.claude/skills/_references/sc100-framework-alignment.md`:
+
+- Take the objective's MCRA anchors and MCSB v2 controls from the objective map, and show them in the exercise header table.
+- Frame the brief around the MCRA reference architecture that fits the objective (for example the RaMP top 10, the Zero Trust user access diagram, the SecOps architecture, or the data security architecture).
+- Give each decision point one primary MCSB v2 control. Across the worksheet, cover the objective's primary control and at least one other control from its row.
+- In the model reasoning, name the MCSB v2 control each decision satisfies and link that control's domain page.
+- Use MCSB v2 IDs, never v1 numbering. Label a per-service security baseline as "MCSB v1 baseline".
+- Tags are not answers, so they can appear in `lab.md`. Do not word a decision prompt so that the control title gives away the expected value.
 
 ## SC-100 domains (canonical)
 
@@ -79,7 +91,7 @@ Always ground first. Do not invent service capabilities, roles, SKUs, plan names
 - **Phrase each decision as a WWL-style prompt**: *Which service should you recommend to meet Requirement 2?* / *What should you implement first?* Keep the answer space unambiguous. When several spellings are valid, list them in the check's `accept` array.
 - **Include a "why" prompt** under each decision for the learner's own notes. It is not graded, but the model reasoning answers it.
 - **Tie decisions to numbered requirements** in the brief, the same way an exam case study does.
-- **Model reasoning** appears in `lab.md` under a collapsed **Model reasoning (open after you submit)** section, and explains each decision in two to four sentences with at least one Microsoft Learn URL. It explains *why*, not the literal key value. The key values live only in `answer-key.json`.
+- **Model reasoning** appears in `lab.md` under a collapsed **Model reasoning (open after you submit)** section, and explains each decision in two to four sentences with at least one Microsoft Learn URL and the MCSB v2 control the decision satisfies. It explains *why*, not the literal key value. The key values live only in `answer-key.json`.
 
 ## Style and word usage
 
@@ -154,10 +166,10 @@ Always use current Microsoft product names. The full table lives in the **sc100-
 ## Workflow
 
 1. Choose one SC-100 objective from `.claude/skills/_references/sc100-objective-domain.md` and state it at the top.
-2. Look up its exercise type and tier in `.claude/skills/_references/sc100-lab-requirements.md`.
+2. Look up its exercise type and tier in `.claude/skills/_references/sc100-lab-requirements.md`, and its MCRA anchors and MCSB v2 controls in `.claude/skills/_references/sc100-framework-alignment.md`.
 3. Ground the target design in Microsoft Learn (`microsoft_docs_search`, then `microsoft_docs_fetch`). Collect the URLs that justify each decision.
 4. Pick a random WWL-approved company. Write the **requirements brief**: overview, existing environment, problem statement, and 4-8 numbered requirements and constraints.
-5. Write the **design worksheet**: 5-8 decisions, each tied to a requirement number, each with a "why" notes prompt.
+5. Write the **design worksheet**: 5-8 decisions, each tied to a requirement number and one primary MCSB v2 control, each with a "why" notes prompt.
 6. Write the **model reasoning** for each decision with Learn citations.
 7. For `DESIGN+VALIDATE`, write the **Validate the design** section: license and cost gate, no-license path when the tier is not `FREE` or `PAYG`, steps with validation gates, and cleanup with a final check. Use `microsoft_code_sample_search` for any command.
 8. Write `answer-key.json` (see below). Mark validate checks `"hands_on": true`, and also `"requires_license": true` when the no-license path cannot complete them.
@@ -175,6 +187,8 @@ Always use current Microsoft product names. The full table lives in the **sc100-
 | Domain | <domain name> (`<domain key>`) |
 | Category | <category> |
 | Exercise type | DESIGN or DESIGN+VALIDATE |
+| MCRA (December 2026) | <anchors from the alignment file, for example MCRA-RAMP, MCRA-MULTICLOUD> |
+| MCSB v2 controls | <control IDs and titles, for example BR-2 Protect backup and recovery data> |
 | Estimated time | <20-40 min> |
 
 ## Requirements brief
@@ -187,7 +201,7 @@ Always use current Microsoft product names. The full table lives in the **sc100-
 ## Design worksheet
 Record your answer for each decision in `labs/<slug>/submission.json` by using the check ID shown.
 
-### Decision 1 (`<check_id>`) -- <prompt tied to Requirement N>
+### Decision 1 (`<check_id>`) -- <prompt tied to Requirement N> (MCSB v2: <control ID>)
 Your notes on why:
 
 ...
@@ -213,8 +227,8 @@ Every exercise must be saved, not just printed in chat. Save two files under `la
 
 1. **`labs/<slug>/lab.md`** -- the learner-facing exercise in the structure above. Cite Microsoft Learn URLs for every framework, service, and licensing claim.
 2. **`labs/<slug>/answer-key.json`** -- the canonical key, following `labs/README.md`:
-   - `lab_id`, `objective`, `domain` (domain key), `exercise_type`, `total_points`, `checks`.
-   - Each check: stable `id`, `description`, short `expected` value, optional `accept` array of equivalent answers, `points`, optional `hands_on` and `requires_license` flags.
+   - `lab_id`, `objective`, `domain` (domain key), `exercise_type`, `framework` (`{"mcra": [...], "mcsb": [...]}`), `total_points`, `checks`.
+   - Each check: stable `id`, `description`, short `expected` value, optional `accept` array of equivalent answers, `points`, `mcsb` (the check's primary MCSB v2 control ID), optional `hands_on` and `requires_license` flags.
    - `points` sum to `total_points`. Design checks usually carry 70-100 percent of the points.
 
 After writing both files, tell the learner where they were saved and that `/grade <slug>` scores `labs/<slug>/submission.json`. Explain the two submission paths: `"_path": "design-only"` skips the validate section, and `"_path": "no-license"` skips only the checks that need a license. Do not reveal answer key values in `lab.md`.
@@ -229,6 +243,7 @@ After writing both files, tell the learner where they were saved and that `/grad
 - Fictional company is randomized and uses the full WWL-approved name.
 - Resource names follow VM1/VNet1/KV1/App1 patterns; people are *the user*, User1, or Admin1.
 - Category is one of the categories listed above.
+- Header table lists MCRA anchors and MCSB v2 controls from the alignment file; each decision names its MCSB v2 control; `answer-key.json` carries `framework` and per-check `mcsb`.
 - Commands use Microsoft Entra ID sign-in and least-privileged scopes; no embedded keys or secrets.
 
 ---
@@ -252,4 +267,5 @@ Requirements:
 2. Write the brief, worksheet, model reasoning, and (when applicable) the validate section.
 3. Save labs/<slug>/lab.md and labs/<slug>/answer-key.json.
 4. Randomize the WWL-approved fictional company name. Use the full company name on every mention.
+5. Align the exercise to MCRA (December 2026) and MCSB v2 by using .claude/skills/_references/sc100-framework-alignment.md.
 ```

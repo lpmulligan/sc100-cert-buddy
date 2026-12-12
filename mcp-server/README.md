@@ -9,7 +9,7 @@ Claude Code launches it automatically through the project `.mcp.json` (server id
 | Primitive | Name | Purpose |
 | --- | --- | --- |
 | **Tool** | `score_answer` | Grade a chosen letter (A-D) against a bank item and update progress |
-| **Tool** | `validate_item` | Check an item against SC-100 and WWL rules; returns a structured issue list |
+| **Tool** | `validate_item` | Check an item against SC-100 and WWL rules and its MCRA and MCSB v2 framework tags; returns a structured issue list |
 | **Tool** | `next_question` | Return the next item, Phase 1 only (stem and choices, no answer) |
 | **Tool** | `grade_lab` | Grade a design exercise submission against its answer key; supports `accept` aliases and the `design-only` and `no-license` paths |
 | **Tool** | `generate_item` | Author a fresh item with Claude (optional; needs `ANTHROPIC_API_KEY`) |

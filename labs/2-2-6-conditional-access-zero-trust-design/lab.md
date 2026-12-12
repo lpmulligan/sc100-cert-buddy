@@ -6,6 +6,8 @@
 | Domain | Design security operations, identity, and compliance capabilities (`secops-identity`) |
 | Category | identity |
 | Exercise type | DESIGN+VALIDATE |
+| MCRA (December 2026) | MCRA-ZEROTRUST, MCRA-ACCESS |
+| MCSB v2 controls | IM-7 Restrict resource access based on conditions, IM-6 Use strong authentication controls, PA-5 Set up emergency access |
 | Validation tier | ENTRA-P1 |
 | Estimated time | 35 min (20 min design, 15 min validate) |
 
@@ -40,27 +42,27 @@ The CISO is concerned that the draft policies leave gaps an attacker could use, 
 
 Record your answer for each decision in `labs/2-2-6-conditional-access-zero-trust-design/submission.json` by using the check ID shown.
 
-### Decision 1 (`legacy_auth_control`) -- Which Conditional Access policy should you recommend to meet Requirement 1?
+### Decision 1 (`legacy_auth_control`) -- Which Conditional Access policy should you recommend to meet Requirement 1? (MCSB v2: IM-6)
 
 Your notes on why:
 
-### Decision 2 (`admin_auth_strength`) -- Which built-in authentication strength should you require for privileged roles to meet Requirement 2?
+### Decision 2 (`admin_auth_strength`) -- Which built-in authentication strength should you require for privileged roles to meet Requirement 2? (MCSB v2: IM-6)
 
 Your notes on why:
 
-### Decision 3 (`policy_exclusion`) -- Which accounts should every policy exclude to meet Requirement 3?
+### Decision 3 (`policy_exclusion`) -- Which accounts should every policy exclude to meet Requirement 3? (MCSB v2: PA-5)
 
 Your notes on why:
 
-### Decision 4 (`rollout_state`) -- Which policy state should every new policy start in to meet Requirement 4?
+### Decision 4 (`rollout_state`) -- Which policy state should every new policy start in to meet Requirement 4? (MCSB v2: IM-7)
 
 Your notes on why:
 
-### Decision 5 (`simulation_tool`) -- Which Conditional Access tool should administrators use to meet Requirement 5?
+### Decision 5 (`simulation_tool`) -- Which Conditional Access tool should administrators use to meet Requirement 5? (MCSB v2: IM-7)
 
 Your notes on why:
 
-### Decision 6 (`baseline_target_resources`) -- Which target resources should the baseline multifactor authentication policy include to meet Requirement 6?
+### Decision 6 (`baseline_target_resources`) -- Which target resources should the baseline multifactor authentication policy include to meet Requirement 6? (MCSB v2: IM-7)
 
 Your notes on why:
 
@@ -113,6 +115,9 @@ Without Microsoft Entra ID P1 or P2, read the "Block legacy authentication" and 
 
 ## References
 
+- Microsoft Cybersecurity Reference Architectures (MCRA): https://learn.microsoft.com/security/zero-trust/microsoft-reference-architecture
+- MCSB v2 Identity management (IM): https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-identity-management
+- MCSB v2 Privileged access (PA): https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-privileged-access
 - https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only
 - https://learn.microsoft.com/entra/identity/conditional-access/policy-block-example
 - https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa
