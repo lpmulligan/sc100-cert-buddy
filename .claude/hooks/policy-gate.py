@@ -36,7 +36,11 @@ _DESTRUCTIVE: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\brm\s+(-[a-zA-Z]*\s+)*-?[a-zA-Z]*[rf]"), "recursive or forced 'rm' delete"),
     (re.compile(r"\bgit\s+clean\s+-[a-zA-Z]*d"), "'git clean -d' wipes untracked files"),
     (re.compile(r"\bgit\s+reset\s+--hard"), "'git reset --hard' discards local work"),
-    (re.compile(r"\b(mkfs|dd)\b"), "low-level disk write (mkfs/dd)"),
+    # Match mkfs/dd only in command position (start of the command, or after
+    # ; & | ( ` $( or a newline), so a date format such as yyyy-MM-dd or a word
+    # like "add" in a heredoc does not trigger a false positive.
+    (re.compile(r"(?:^|[;&|(`\n]|\$\()\s*(?:sudo\s+)?(?:mkfs(?:\.\w+)?|dd)(?=\s|$)"),
+     "low-level disk write (mkfs/dd)"),
     (re.compile(r">\s*/dev/sd[a-z]"), "raw write to a block device"),
     (re.compile(r"\bchmod\s+-R\s+777\b"), "world-writable recursive chmod"),
     (re.compile(r":\(\)\s*\{.*\};\s*:"), "fork bomb"),

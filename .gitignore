@@ -38,3 +38,6 @@ __pycache__/
 !.vscode/
 .vscode/*
 !.vscode/mcp.json
+
+# Personal study plan (not part of the project)
+docs/my-sc100-plan.md
